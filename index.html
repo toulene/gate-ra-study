@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GATE RA Study Hub</title>
+<meta name="description" content="GATE 2027 Robotics and Automation study hub: exact videos, playlists and PDFs for every topic.">
+<meta name="theme-color" content="#1d3fd6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d3fd6'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='white' text-anchor='middle'%3ERA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap">
+<style>
+/* VOICE everyday study tool: calm, dense, quick to scan
+   IDEA a lab-manual index: syllabus on the left, the shelf of resources for the open topic on the right
+   PICTURE the working topic browser itself, with a progress strip of every topic as cells
+   COLOUR white ground, cobalt #1d3fd6 header field, coral #ff5a36 for video, ink #121417
+   TYPE Archivo 800 titles + Archivo text
+   LAYOUT laptop: cobalt band with title, progress strip and search; then index | resource panel. Phone: band, topic picker, panel */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1218);--ink:light-dark(#121417,#e9ecf2);--mute:light-dark(#5a6170,#9aa3b5);--line:light-dark(#e3e6ec,#262c38);--soft:light-dark(#f3f5fa,#171c26);--co:#1d3fd6;--co2:light-dark(#e8ecfd,#1a2350);--yt:#ff5a36;--pdf:light-dark(#1d3fd6,#8ea2ff);--ok:light-dark(#0f8a5f,#4fd1a1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{background:var(--co);color:#fff;padding:clamp(22px,3vw,40px) max(4vw,16px) 22px}
+.top{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:20px 40px;align-items:end}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:800;text-wrap:balance}
+.sub{margin:8px 0 0;color:#d6ddff;max-width:60ch}
+.srch{display:flex;gap:8px}
+.srch input{flex:1;font:inherit;font-size:16px;padding:12px 14px;border-radius:10px;border:0;background:#fff;color:#121417}
+.srch input:focus{outline:3px solid #ffb199}
+.strip{max-width:1240px;margin:22px auto 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
+.cells{display:flex;flex-wrap:wrap;gap:4px}
+.cell{width:22px;height:22px;border-radius:5px;background:rgba(255,255,255,.18);border:0;padding:0;cursor:pointer}
+.cell.done{background:#fff}
+.cell.on{outline:2px solid #ffb199;outline-offset:2px}
+.cell:focus-visible{outline:3px solid #ffb199}
+.pct{font-weight:800;font-size:28px;line-height:1;white-space:nowrap}
+.pct small{display:block;font-size:13px;font-weight:500;color:#d6ddff;margin-top:4px}
+.wrap{max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 48px;display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:32px;align-items:start}
+nav.idx{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;padding-right:6px}
+.sec{margin:0 0 18px}
+.sec h2{font-size:14px;margin:0 0 6px;color:var(--mute);font-weight:600}
+.sec ul{list-style:none;margin:0;padding:0}
+.ti{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;font-size:15px;background:none;border:0;color:var(--ink);padding:8px 10px;border-radius:8px;cursor:pointer;min-height:40px}
+.ti:hover{background:var(--soft)}
+.ti.on{background:var(--co2);font-weight:600}
+.ti:focus-visible{outline:2px solid var(--co)}
+.dot{flex:none;width:14px;height:14px;border-radius:50%;border:2px solid var(--line)}
+.ti.done .dot{background:var(--ok);border-color:var(--ok)}
+.wk{margin-left:auto;font-size:13px;color:var(--mute);white-space:nowrap}
+.pick{display:none}
+.panel h2{font-size:clamp(28px,3.4vw,40px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:800;text-wrap:balance}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;font-size:14px}
+.chip{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 12px}
+.covers{margin:14px 0 0;color:var(--mute);max-width:70ch}
+.book{margin:16px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--soft);font-size:15px}
+.book b{font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+.btn{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--co)}
+.btn.prim{background:var(--co);border-color:var(--co);color:#fff}
+.btn.prim.is{background:var(--ok);border-color:var(--ok)}
+.btn:focus-visible{outline:3px solid #ffb199}
+.tabs{display:flex;gap:4px;margin:26px 0 0;border-bottom:1px solid var(--line);overflow-x:auto}
+.tab{font:inherit;font-size:15px;font-weight:600;background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;min-height:44px;color:var(--mute);cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.tab[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+.tab .n{font-size:13px;background:var(--soft);border-radius:999px;padding:0 8px;font-weight:500}
+.tab{flex:none}
+.tab svg{width:18px;height:18px;flex:none}
+.list{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.row .res{border-bottom:0}
+.cp{font:inherit;font-size:13px;font-weight:600;min-height:40px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--mute);cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.cp svg{width:16px;height:16px;flex:none}
+.cp:hover{border-color:var(--co);color:var(--ink)}
+.cp.flash{border-color:var(--ok);color:var(--ok)}
+.res{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--line);text-decoration:none}
+.res:hover .rt{text-decoration:underline}
+.ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;grid-row:span 2}
+.ic svg{width:20px;height:20px}
+.ic.yt{background:color-mix(in srgb,var(--yt) 14%,transparent);color:var(--yt)}
+.ic.pdf{background:color-mix(in srgb,var(--pdf) 14%,transparent);color:var(--pdf)}
+.ic.more{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.rt{font-weight:600}
+.rn{font-size:14px;color:var(--mute);grid-column:2}
+.kind{display:inline-block;font-size:12px;font-weight:600;border-radius:6px;padding:1px 7px;margin-right:6px;background:var(--soft);border:1px solid var(--line);color:var(--ink);white-space:nowrap}
+.dom{font-size:13px;color:var(--mute);white-space:nowrap;grid-row:1/span 2;grid-column:3}
+.notes{margin:28px 0 0}
+.notes label{font-weight:600;font-size:15px}
+.notes textarea{display:block;width:100%;min-height:110px;margin-top:6px;font:inherit;font-size:16px;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.notes textarea:focus{outline:2px solid var(--co)}
+.empty{color:var(--mute);padding:20px 4px}
+footer{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 40px;font-size:14px;color:var(--mute)}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}.wrap{grid-template-columns:minmax(0,1fr)}nav.idx{display:none}.pick{display:block;margin:0 0 18px}.pick select{width:100%;font:inherit;font-size:16px;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}}
+@media(max-width:600px){.tabs{gap:0}.tab{padding:10px 8px;gap:6px;font-size:14px}.tab .n{padding:0 6px}.cp{min-width:44px;min-height:44px;justify-content:center;padding:0}.cpt{display:none}.res{grid-template-columns:40px minmax(0,1fr);gap:4px 12px}.dom{grid-column:2;grid-row:auto}.cell{width:24px;height:24px}.cells{gap:6px}}
+@media(prefers-reduced-motion:no-preference){.panel{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="top">
+    <div>
+      <h1>GATE 2027 RA study hub</h1>
+      <p class="sub">Pick a topic for its exact videos, playlists and PDFs, matched to your 9-week plan and chapter map.</p>
+    </div>
+    <div class="srch"><input id="q" type="search" placeholder="Filter topics, e.g. Bode, PLC, DH" aria-label="Filter topics"></div>
+  </div>
+  <div class="strip">
+    <div class="pct" id="pct">0%<small>0 of 0 topics done</small></div>
+    <div class="cells" id="cells" aria-label="Topic progress"></div>
+  </div>
+</header>
+<div class="wrap">
+  <nav class="idx" id="idx" aria-label="Topics"></nav>
+  <main>
+    <div class="pick"><label for="sel" class="chip" style="display:inline-block;margin-bottom:6px">Topic</label><select id="sel"></select></div>
+    <section class="panel" id="panel"></section>
+  </main>
+</div>
+<footer>Every link opens one specific video, playlist or PDF file. Links checked on 5 Dec 2026. Progress and notes are saved in this browser only.</footer>
+<script>
+{
+// Links avoid "?v=" so they still work if the viewer drops the query string.
+// Playlists open their first video inside the playlist; without the query they still open that first video.
+const PF={'PL41692B571DD0AF9B':'KJnAy6hzetw','PLBlnK6fEyqRhG6s3jYIU48CqsT5cyiDTO':'s8rsR_TStaA','PLBlnK6fEyqRhjLNgCd1XIT9HWTyzmvJ59':'NEhH6C7Fzw4','PLBlnK6fEyqRhqzJT87LsdQKYZBC93ezDo':'HcLYoCmWOjI','PLBlnK6fEyqRhvmeus6pJgvls7odTDk6_K':'npsZ2SBeVpA','PLBlnK6fEyqRiikSSOMCdErAdxvmGpzFQq':'9R3-0-Xg_Ro','PLBlnK6fEyqRiw-GZRqfnlVIBz9dxrqHJS':'7jaa1rlW7Ak','PLBlnK6fEyqRjMH3mWf6kwqiTbT798eAOm':'M0mx8S05v60','PLC36xJgs4dxE43Au1FGRQvwHTr7NbgDCS':'p1ux1j0bRWA','PLE7DDD91010BC51F8':'7UJ4CFRGd-U','PLEC88901EBADDD980':'XDhJ8lVGbl8','PLFW6lRTa1g808_CfYhZKdv2eXplAQiAwS':'49RET0N-ITY','PLMaNnDEjr-rX2UCtvwokcp7HVLMZGoXK0':'dPZ6XHMNU2U','PLSQl0a2vh4HC5feHa6Rc5c0wbRTx56nF7':'TrcCbdWwCBc','PLUMWjy5jgHK1NC52DXXrriwihVrYZKqjk':'oBc_BHxw78s','PLUl4u3cNGP61MdtwGTqZA0MreSaDybji8':'j9WZyLZCBzs','PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr':'WUvTyaaNkzM','PLZHQObOWTQDNPOjrT6KVlfJuKtYTftqH6':'p_di4Zn4wz4','PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab':'fNk_zzaMoSs','PLc2FkmV7iJgE':'UA8NPmbXi3g','PLjtQ3BMex7huPZ48zpcyxqvCjEqz6EKru':'F1pqmhQ0Iz8','PLln3BHg93SQ85ymy4VvtmRGxo2Stps2Iv':'ReTtgzN-Dmc','PLn8PRpmsu08pQBgjxYFXSsODEF3Jqmm-y':'wkfEZmsQqiA','PLp6ek2hDcoNAxTQ7uyp68N_RpuULV-zrX':'0fSqoVwBj60','PLsyeobzWxl7poL9JTVyndKe62ieoN-MZ3':'QXeEoD0pB3E','PLvTTv60o7qj_ZT2pXjgXxue0AlgkpH0ZO':'w1zwktKXdqA','PLxCzCOWd7aiFjZP4z1_3Kr3m3J5wu5Q8V':'Q_u3Lt5AV3c','PLyqSpQzTE6M_XM9cvjLLO_Azt1FkgPhpH':'P_PP76flZfw'};
+const v=(id,t,n)=>[t,'https://youtu.be/'+id,n,'Video'];
+const p=(id,t,n)=>[t,'https://youtu.be/'+PF[id]+'?list='+id,n,'Playlist'];
+const f=(u,t,n)=>[t,u,n,'PDF'];
+const w=(pg,t)=>[t,'https://en.wikipedia.org/wiki/'+pg,'Wikipedia article','Article'];
+const o=(u,t,n)=>[t,u,n,'Tool'];
+const D={
+ vmls:f('https://web.stanford.edu/~boyd/vmls/vmls.pdf','Boyd & Vandenberghe, Introduction to Applied Linear Algebra','Free full book (Stanford)'),
+ m19:f('https://legacy-www.math.harvard.edu/~knill/teaching/math19b_2011/handouts/math19b_2011.pdf','Harvard Math 19b: linear algebra, probability and statistics','Complete course handouts'),
+ cmu:f('https://www.cs.cmu.edu/~10315-s25/notes/10315_S25_Notes_Math_Background.pdf','CMU notes: maths background (linear algebra, probability)','Short refresher'),
+ osc1:f('https://assets.openstax.org/oscms-prodcms/media/documents/CalculusVolume1-OP.pdf','OpenStax Calculus Volume 1','Limits, derivatives, mean value theorem, maxima/minima, integrals'),
+ osc3:f('https://assets.openstax.org/oscms-prodcms/media/documents/CalculusVolume3-OP.pdf','OpenStax Calculus Volume 3','Partial derivatives, multiple integrals, gradient, divergence, curl; ch 7 second-order ODEs'),
+ cheat:f('https://tutorial.math.lamar.edu/pdf/Calculus_Cheat_Sheet_All.pdf',"Paul's Calculus cheat sheet",'All formulas on a few pages; good for revision'),
+ diffy:f('https://www.jirka.org/diffyqs/diffyqs.pdf','Lebl, Notes on Diffy Qs','Free ODE book: first/higher order, Laplace, Fourier series, PDEs'),
+ lap:f('https://tutorial.math.lamar.edu/pdf/Laplace_Table.pdf',"Paul's Laplace transform table",'One-page table of transforms and properties'),
+ gs:f('https://math.dartmouth.edu/~prob/prob/prob.pdf','Grinstead & Snell, Introduction to Probability','Free full book (Dartmouth)'),
+ osst:f('https://assets.openstax.org/oscms-prodcms/media/documents/IntroductoryStatistics-OP_i6tAI7e.pdf','OpenStax Introductory Statistics','Distributions, sampling, hypothesis testing'),
+ chas:f('https://www.math.hkust.edu.hk/~machas/numerical-methods.pdf','Chasnov, Numerical Methods (HKUST)','Bisection, Newton, trapezoidal, Simpson, Euler, Runge–Kutta'),
+ must:f('https://uomustansiriyah.edu.iq/media/lectures/12/12_2018_09_25!12_51_10_AM.pdf','Rasheed, Numerical Analysis lecture notes','Worked examples for every method in the syllabus'),
+ mun:f('https://www.engr.mun.ca/~ggeorge/9420/notes/B3.pdf','Memorial University notes: numerical methods','Short summary: bisection, Newton, Euler, RK4'),
+ mr:f('https://hades.mech.northwestern.edu/images/7/7f/MR.pdf','Lynch & Park, Modern Robotics','Free book: ch 2 DOF, ch 3 rotations and transforms, ch 4 forward kinematics'),
+ osu:f('https://cdn.jsdelivr.net/gh/haijunsu-osu/lec_robot_kinematics@main/robot_kinematics.pdf','Ohio State notes: Robot Kinematics','Rotation matrices, transforms, DH convention, forward kinematics'),
+ uw:f('https://courses.cs.washington.edu/courses/cse571/26wi/slides/11-transformations-part2.pdf','U. Washington slides: homogeneous transformations','Transforms and DH with a worked 3-DOF example'),
+ colfk:f('https://www.cs.columbia.edu/~allen/F15/NOTES/forwardspong.pdf','Columbia notes: forward kinematics (DH)','Short DH notes with a worked example'),
+ yorkfk:f('https://www.eecs.yorku.ca/course_archive/2017-18/W/4421/lectures/Forward%20kinematics.pdf','York University slides: forward kinematics','Step-by-step DH frame placement'),
+ ohioNB:f('https://people.ohio.edu/williams/html/PDF/NotesBook4290.pdf','Ohio University robotics notes book','Rotation matrices, DH parameters, forward kinematics'),
+ ncl:f('https://www.staff.ncl.ac.uk/damian.giaouris/pdf/IA%20Automation/IA%20Notes%20Session%203.pdf','Newcastle notes: DH method','Link twist, length and offset with figures'),
+ intro:f('https://people.ohio.edu/williams/html/PDF/IntroRob.pdf','Ohio University, Introduction to Robotics','Robot anatomy, configurations, terminology and glossary'),
+ wpi:f('https://users.wpi.edu/~zli11/teaching/rbe4815_2018D/LectureSlide_PDF/L02-RobotGeometry.pdf','WPI slides: robot geometry','Configurations, workspace, accuracy and repeatability'),
+ vssut:f('https://www.vssut.ac.in/lecture_notes/lecture1423455162.pdf','VSSUT lecture notes: CIM','Built on Groover: robots, NC, PLC, material handling, AIDC'),
+ iare:f('https://www.iare.ac.in/sites/default/files/lecture_notes/CIM%20Lecture%20Notes.pdf','IARE lecture notes: CIM','Second set of Groover-based notes'),
+ cnc:f('https://people.iut.ac.ir/sites/default/files/users/mosafavi/course_files/cnc_1_0.pdf','IUT lecture: NC/CNC fundamentals','NC basics, open and closed loop, positioning'),
+ plcU:f('https://www.ece.utah.edu/~ece3510/Notes_Ladder_Logic_PLCs.pdf','University of Utah notes: ladder logic and PLCs','Short intro with examples'),
+ plcK:f('https://ibiblio.org/kuphaldt/socratic/model/mod_plc_discrete.pdf','Kuphaldt, PLC discrete I/O module','Detailed ladder logic, contacts, coils, logic functions'),
+ agv:f('https://tamcam.tamu.edu/courses/inen416/Handouts/AGV%20Presentation.pdf','Texas A&M handout: automated guided vehicles','AGV types and when to use them'),
+ mh:f('https://catalogimages.wiley.com/images/db/pdf/9780470170700.excerpt.pdf','Wiley chapter excerpt: material handling','Principles, equipment selection, AS/RS case'),
+ aid:f('https://web.mit.edu/sheffi/www/selectedMedia/genMedia.sheffi-McFarlane.pdf','MIT/Cambridge paper: Auto-ID in operations','How bar codes and RFID are used'),
+ cepp:f('https://catalogimages.wiley.com/images/db/pdf/9781394273508.excerpt.pdf','Wiley chapter excerpt: process planning','Process planning and concurrent engineering'),
+ mech:f('https://cet.edu.in/lecturefiles/259_Lecturer%20Note%20on%20Mechatronics-ilovepdf-compressed.pdf','Parida, Lecture notes on Mechatronics','Sensors, signal conditioning, actuators (follows Bolton)'),
+ opeve:f('https://web.mit.edu/6.101/www/reference/op_amps_everyone.pdf','Texas Instruments, Op Amps for Everyone','Classic free op-amp guide'),
+ mitc:f('https://circuits.mit.edu/_static/S23/handouts/lec03b/lecture03b.pdf','MIT 6.200 notes: Thevenin and Norton','Concise theory with proofs'),
+ pdx:f('https://web.cecs.pdx.edu/~tymerski/ece241/Lecture_Ch5.pdf','Portland State slides: circuit theorems','Superposition, Thevenin, Norton, max power transfer'),
+ metu:f('https://users.metu.edu.tr/kamisli/lecture_notes/ee209_lectures.pdf','METU EE209 lecture notes','Full circuit analysis course'),
+ itu:f('https://web.itu.edu.tr/~yalcinmust/EHB232/hafta11.pdf','ITU slides: two-port networks','Z, Y, h, ABCD parameters'),
+ cam:f('https://www.cl.cam.ac.uk/teaching/2627/DigElec/combined_26.pdf','Cambridge, Digital Electronics notes','Boolean algebra, K-maps, combinational and sequential logic'),
+ kmap:f('https://www.vssut.ac.in/lecture_notes/lecture1427135266.pdf','VSSUT lecture notes: digital electronics','K-maps up to five variables, circuits'),
+ dsd:f('https://www.iare.ac.in/sites/default/files/lecture_notes/DSD_LECTURE_NOTES.pdf','IARE notes: digital system design','Flip-flops, excitation tables, counters'),
+ ajiet:f('https://ajiet.edu.in/img/civil/2_sem/Module%203.pdf','AJIET Module 3: trusses and friction','Method of joints and sections, friction problems'),
+ utq:f('https://eng.utq.edu.iq/wp-content/uploads/sites/4/2019/09/engineering-mechanics-lectures.pdf','Engineering mechanics lectures (Univ. of Thi-Qar)','Forces, equilibrium, trusses, friction'),
+ purS:f('https://www.purdue.edu/freeform/statics/wp-content/uploads/sites/13/2019/09/Lec9-class.pdf','Purdue statics lecture','Friction: flat belts, wedges'),
+ em17:f('https://vssut.ac.in/lecture_notes/lecture1423904717.pdf','VSSUT lecture notes: engineering mechanics','Equilibrium and friction'),
+ dyn8:f('https://live.ocw.mit.edu/courses/2-003j-dynamics-and-control-i-spring-2007/db3e670201e4fb7668ce2c92c1340c1a_lec08.pdf','MIT 2.003J Lecture 8: plane rigid-body motion','Kinematics, instant centres, kinetics'),
+ dyn22:f('https://ocw.mit.edu/courses/16-07-dynamics-fall-2009/57d779ffa29c1b0c7b7ccdcebd050c86_MIT16_07F09_Lec22.pdf','MIT 16.07 Lecture 22: 2D rigid-body work and energy','Kinetic energy about the instant centre'),
+ iitg:f('https://www.iitg.ac.in/kd/Lecture%20Notes/ME101-Lecture31-KD.pdf','IIT Guwahati ME101 Lecture 31','Plane kinematics, instantaneous centre of zero velocity'),
+ pur10:f('https://www.purdue.edu/freeform/me274/wp-content/uploads/sites/15/2026/02/Filled-Lec10_ME274_SP26_efm_draft2.pdf','Purdue ME274: planar kinematics summary','Instant centres, velocity and acceleration equations'),
+ tp:f('https://greenteapress.com/thinkpython2/thinkpython2.pdf','Downey, Think Python (2nd ed.)','Free book: everything in the Python syllabus'),
+ ods:f('https://opendatastructures.org/ods-python.pdf','Morin, Open Data Structures (Python)','Stacks, queues, linked lists, BSTs, heaps, graphs'),
+ ssV:f('https://www.vssut.ac.in/lecture_notes/lecture1423813255.pdf','VSSUT lecture notes: signals and systems','Sampling, Laplace and Z-transform modules'),
+ ssI:f('https://www.iare.ac.in/sites/default/files/IARE-SIGNALS_AND_SYSTEMS_LECTURE_NOTES.pdf','IARE lecture notes: signals and systems','LTI systems, Fourier, Z-transform and ROC'),
+ ssP:f('https://engineering.purdue.edu/~sundara2/misc/Sundaram_ECE301_Notes.pdf','Purdue ECE301 notes (Sundaram)','Clear complete signals and systems notes'),
+ ctV:f('https://www.vssut.ac.in/lecture_notes/lecture1423904331.pdf','VSSUT lecture notes: control systems','Full syllabus incl. root locus, Bode, Nyquist'),
+ ed3:f('https://ed.iitm.ac.in/~shankarram/Course_Files/ED2040/ED_2040_3_Transfer_Function.pdf','IIT Madras ED2040: transfer functions','Modelling, block diagrams'),
+ ed5:f('https://ed.iitm.ac.in/~shankarram/Course_Files/ED2040/ED_2040_5_Stability_Transient_Response.pdf','IIT Madras ED2040: stability and transient response','Time response, steady-state error'),
+ ed6:f('https://ed.iitm.ac.in/~shankarram/Course_Files/ED2040/ED_2040_6_Control_Actions.pdf','IIT Madras ED2040: control actions','P, PI, PD, PID'),
+ ed7:f('https://ed.iitm.ac.in/~shankarram/Course_Files/ED2040/ED_2040_7_Stability_Criteria.pdf','IIT Madras ED2040: stability criteria','Routh–Hurwitz'),
+ ed8:f('https://ed.iitm.ac.in/~shankarram/Course_Files/ED2040/ED_2040_8_Root_Locus.pdf','IIT Madras ED2040: root locus','Rules and construction'),
+ ed9:f('https://ed.iitm.ac.in/~shankarram/Course_Files/ED2040/ED_2040_9_Frequency_Response.pdf','IIT Madras ED2040: frequency response','Bode plots, margins'),
+ ed10:f('https://ed.iitm.ac.in/~shankarram/Course_Files/ED2040/ED_2040_10_Nyquist_Stability_Criterion.pdf','IIT Madras ED2040: Nyquist criterion','Nyquist stability'),
+ edAll:f('https://ed.iitm.ac.in/~shankarram/Course_Files/ED2040/ED2040_JN_Complete.pdf','IIT Madras ED2040: complete handwritten notes','Whole control course in one file'),
+ am:f('https://www.cds.caltech.edu/~murray/books/AM08/pdf/am08-complete_22Feb09.pdf','Åström & Murray, Feedback Systems','Free book; ch 10–11 PID and loop shaping'),
+ anV:f('https://vssut.ac.in/lecture_notes/lecture1423722750.pdf','VSSUT lecture notes: analog electronics','BJT small-signal models, frequency response'),
+ ku:f('https://www.ittc.ku.edu/~jstiles/412/handouts/5.6%20Small%20Signal%20Operation%20and%20Models/section%205_6%20%20Small%20Signal%20Operation%20and%20Models%20lecture.pdf','University of Kansas: BJT small-signal models','Lecture handout'),
+ ica:f('https://aits-tpt.edu.in/wp-content/uploads/2023/09/ICA-min.pdf','AITS notes: integrated circuits and applications','Op-amps, 555 timer, ADC/DAC'),
+ adc:f('https://my.eng.utah.edu/~cs5780/lectures/09_5780_L22_4up.pdf','University of Utah lecture: ADC and DAC','Converter circuits'),
+ lee:f('https://ptolemy.berkeley.edu/books/leeseshia/releases/LeeSeshia_DigitalV2_2.pdf','Lee & Seshia, Introduction to Embedded Systems','Free book: memory, I/O, interrupts, timers'),
+ emI:f('https://www.iare.ac.in/sites/default/files/Courses_description/ECE_Embeded_Systems_Lecture_Notes.pdf','IARE lecture notes: embedded systems','Interfacing, interrupts, serial comms'),
+ emS:f('https://sist.sathyabama.ac.in/sist_coursematerial/uploads/SCSA1307.pdf','Sathyabama notes: embedded systems','Memory, interfacing, interrupts and latency'),
+ syl:f('https://mae.iith.ac.in/files/2026/Proposed%20GATE%20Paper%20Robotics%20and%20Automation%20Syllabus.pdf','GATE RA syllabus (IIT Hyderabad)','Full syllabus PDF'),
+ falstad:o('https://www.falstad.com/circuit/','Falstad circuit simulator','Build and run circuits in the browser'),
+ pyt:o('https://pythontutor.com/visualize.html','Python Tutor visualiser','Step through code and recursion line by line')
+};
+const T=[
+ {s:'Engineering Mathematics',id:'linear-algebra',t:'Linear algebra',wk:1,c:'Rank, systems of linear equations, eigenvalues and eigenvectors.',book:'Grewal: Matrices (rank, linear systems, eigenvalues).',
+  yt:[v('T6A1ZFq1tU0','Linear Algebra for GATE 2027 RA: Rank, Eigenvalues & Solved Examples','LockedIn Labs · RA-specific'),p('PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab','3Blue1Brown: Essence of Linear Algebra','16 videos · best intuition'),v('PFDu9oVAE-g','Eigenvectors and eigenvalues (3Blue1Brown ch 14)','17 min'),v('tUDr-4sVOf4','GATE Wallah: Linear Algebra, understand rank','1 h 44 min · GATE all branches'),p('PLE7DDD91010BC51F8','MIT 18.06 Linear Algebra (Gilbert Strang)','36 lectures')],
+  pdf:[D.vmls,D.m19,D.cmu],more:[w('Eigenvalues_and_eigenvectors','Eigenvalues and eigenvectors'),w('Rank_(linear_algebra)','Rank (linear algebra)')]},
+ {s:'Engineering Mathematics',id:'calculus',t:'Calculus',wk:2,c:'Mean value theorems, Taylor series, maxima and minima, partial derivatives, multiple integrals, gradient, divergence, curl.',book:'Grewal: differential calculus, partial differentiation, integral calculus, multiple integrals, vector calculus.',
+  yt:[v('soTdTwyd1-k','GATE 2027 RA Calculus: Limits to Vector Calculus in One Video','LockedIn Labs · RA-specific'),p('PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr','3Blue1Brown: Essence of Calculus','12 videos'),v('3d6DsjIBzJ4','Taylor series (3Blue1Brown)','22 min'),v('rB83DpBJQsE','Divergence and curl (3Blue1Brown)','16 min'),p('PLSQl0a2vh4HC5feHa6Rc5c0wbRTx56nF7','Khan Academy: Multivariable calculus','175 videos · partial derivatives to divergence theorem')],
+  pdf:[D.osc1,D.osc3,D.cheat],more:[w('Taylor_series','Taylor series'),w('Divergence_theorem','Divergence theorem')]},
+ {s:'Engineering Mathematics',id:'differential-equations',t:'Differential equations',wk:3,c:'First-order and higher-order linear ODEs, Cauchy–Euler, Laplace transforms, Fourier series, heat/wave/Laplace PDEs.',book:'Grewal: first-order, higher-order linear, Laplace transforms, Fourier series, PDEs.',
+  yt:[v('vpjZBNtX-bA','GATE 2027 RA Differential Equations: First Order to Fourier','LockedIn Labs · RA-specific'),p('PLZHQObOWTQDNPOjrT6KVlfJuKtYTftqH6','3Blue1Brown: Differential equations','8 videos · incl. heat equation, Fourier series'),v('j0wJBEZdwLs','But what is a Laplace Transform? (3Blue1Brown)','35 min'),p('PLEC88901EBADDD980','MIT 18.03 Differential Equations (Mattuck)','33 lectures')],
+  pdf:[D.diffy,D.lap,D.osc3],more:[w('Cauchy%E2%80%93Euler_equation','Cauchy–Euler equation'),w('Heat_equation','Heat equation')]},
+ {s:'Engineering Mathematics',id:'probability',t:'Probability and statistics',wk:4,c:'Conditional probability, Bayes, binomial/Poisson/normal distributions, mean, variance, sampling, hypothesis testing.',book:'Grewal: statistical methods, probability and distributions, sampling.',
+  yt:[v('l1ONVE4xKA4','GATE 2027 RA Probability & Statistics: Full Syllabus in One Video','LockedIn Labs · RA-specific'),p('PLxCzCOWd7aiFjZP4z1_3Kr3m3J5wu5Q8V','Gate Smashers: Probability and Statistics','44 videos'),v('HZGCoVF3YvM','Bayes theorem, the geometry of changing beliefs (3Blue1Brown)','15 min'),v('_Hjp6aFJO40','Probability distributions one shot: normal, Poisson, binomial','Pradeep Giri · 38 min'),p('PLUl4u3cNGP61MdtwGTqZA0MreSaDybji8','MIT 6.041 Probabilistic Systems Analysis','25 lectures')],
+  pdf:[D.gs,D.osst,D.m19],more:[w('Bayes%27_theorem',"Bayes' theorem"),w('Normal_distribution','Normal distribution')]},
+ {s:'Engineering Mathematics',id:'numerical-methods',t:'Numerical methods',wk:5,c:'Bisection, Newton–Raphson, finite differences, trapezoidal and Simpson rules, Euler and Runge–Kutta.',book:'Grewal: numerical solution of equations, finite differences, numerical integration, numerical ODEs.',
+  yt:[v('zM1okS2MZt8','GATE 2027 RA Numerical Methods: Bisection to Runge-Kutta','LockedIn Labs · RA-specific'),p('PLMaNnDEjr-rX2UCtvwokcp7HVLMZGoXK0','Numerical Methods for GATE & ESE','GATE Studify Plus · 18 videos'),v('7eHuQXMCOvA','Newton Raphson Method: formula and example','Dr Gajendra Purohit · 22 min'),v('iviiGB5vxLA','Trapezoidal, Simpson 1/3 and 3/8 rules','Dr Gajendra Purohit · 32 min'),v('Ym1EUjTWMnE','Runge–Kutta 4th order','Dr Gajendra Purohit · 14 min')],
+  pdf:[D.chas,D.must,D.mun],more:[w('Simpson%27s_rule',"Simpson's rule"),w('Runge%E2%80%93Kutta_methods','Runge–Kutta methods')]},
+ {s:'Robotics and automation',id:'robot-basics',t:'Robot classification, links, joints, DOF',wk:1,c:'Manipulator types (Cartesian, cylindrical, spherical, SCARA, articulated), links, joints, DOF, workspace.',book:'NPTEL IIT Madras week 2 · Craig ch 1 (skim) and ch 8 (optional) · Groover ch 8 anatomy.',
+  yt:[v('tPcnQDEmywQ','Lec 2: What is Robot, Robotics & Robot Anatomy','Piyush Wairale · GATE RA'),v('cB4SF33H9WY','Lec 4: Planar and Spatial Mechanisms and Degree of Freedom','Piyush Wairale · GATE RA'),v('KkEXKz9gzxo','Degree of Freedom questions','Piyush Wairale · GATE RA'),v('6rsvc4D4iCc','#5 Industrial Robot Kinematic Structures','NPTEL IIT Madras'),v('5boZ_0OlxaI','#6 Robot Architectures','NPTEL IIT Madras'),v('a4ca04wG-cA','Types of robot configuration: Cartesian, cylindrical, spherical, SCARA, articulated','5 min'),v('zI64DyaRUvQ','Modern Robotics 2.2: Degrees of Freedom of a Robot','Kevin Lynch')],
+  pdf:[D.intro,D.wpi,D.mr],more:[p('PLyqSpQzTE6M_XM9cvjLLO_Azt1FkgPhpH','NPTEL Introduction to Robotics (IIT Madras), full playlist','43 lectures · your main course'),w('SCARA','SCARA robot')]},
+ {s:'Robotics and automation',id:'transforms',t:'Rotation matrices and homogeneous transforms',wk:2,c:'2D and 3D rotation matrices, composition, homogeneous transformation matrices, frames.',book:'NPTEL IIT Madras week 2 · Craig ch 2 (core).',
+  yt:[v('vRLVpWqrGP8','Rotation Matrix in 2D and 3D','Piyush Wairale · GATE RA'),v('fTkuTHPM0DI','Chaining of Homogeneous Transformation & Questions','Piyush Wairale · GATE RA'),v('XOg1KT6xD04','#3 Kinematics: Coordinate Transformations','NPTEL IIT Madras'),v('v7pt-64Kvts','#4 Homogeneous Transformation Matrix','NPTEL IIT Madras'),v('OZucG1DY_sY','Modern Robotics 3.2.1: Rotation Matrices (part 1)','Kevin Lynch'),v('6KIPusOv5fA','Modern Robotics 3.2.1: Rotation Matrices (part 2)','Kevin Lynch'),v('vlb3P7arbkU','Modern Robotics 3.3.1: Homogeneous Transformation Matrices','Kevin Lynch')],
+  pdf:[D.osu,D.uw,D.mr],more:[w('Rotation_matrix','Rotation matrix'),w('Transformation_matrix','Transformation matrix')]},
+ {s:'Robotics and automation',id:'forward-kinematics',t:'Forward kinematics (DH)',wk:3,c:'DH convention, link frames, forward kinematics of serial manipulators. Inverse kinematics is not in the syllabus.',book:'NPTEL IIT Madras week 3 (forward only) · Craig ch 3 (core).',
+  yt:[v('3z4nsnVpP2Q','Top 5 Forward Kinematics Questions','Piyush Wairale · GATE RA'),v('LfHD3l_DbsE','#7 Kinematic Parameters','NPTEL IIT Madras'),v('K_yvWED--UQ','#8 DH Algorithm','NPTEL IIT Madras'),v('pSai4LZHP18','#9 DH Algorithm: Examples','NPTEL IIT Madras'),v('J87P0OjqAsU','#10 Forward Kinematics','NPTEL IIT Madras'),v('sk9A9gntBnk','#11 Forward Kinematics: Examples','NPTEL IIT Madras'),v('rA9tm0gTln8','Denavit–Hartenberg reference frame layout','3 min animation')],
+  pdf:[D.colfk,D.yorkfk,D.ohioNB,D.ncl],more:[w('Denavit%E2%80%93Hartenberg_parameters','Denavit–Hartenberg parameters')]},
+ {s:'Robotics and automation',id:'robot-applications',t:'Robot applications, end-effectors, accuracy',wk:3,c:'PTP vs continuous-path control, grippers and tools, accuracy vs repeatability, spatial resolution.',book:'Groover ch 8 (all except 8.5).',
+  yt:[v('6BN8HT8dMbU','Robot accuracy and repeatability questions','Piyush Wairale · GATE RA'),v('kvC89S7-SmE','DOF, accuracy, precision, repeatability, control and spatial resolution','Tricky Mechanical · 47 min'),v('l2Du0tVpux8','Point-to-point (PTP) vs continuous-path (CP) robots','7 min'),v('mQvT4Z0i3OA','Robot grippers: classification, design and selection','Arun Dayal Udai · 1 h'),v('Fp1J3AA36-0','GATE 2027 RA Part A.3 explained (robot maths, PLC, CNC)','LockedIn Labs')],
+  pdf:[D.wpi,D.intro,D.vssut,D.iare],more:[w('Robot_end_effector','Robot end effector')]},
+ {s:'Robotics and automation',id:'cnc',t:'CNC and positioning systems',wk:6,c:'NC basics, open/closed-loop positioning, BLU, stepper-driven positioning numericals.',book:'Groover ch 7.1–7.4 (skip part programming).',
+  yt:[v('zwYOC8dkysk','NC & CNC machines: BLU, stepper motor, G-codes','S K Mondal · 2 h 38 min'),v('I6q9I13duIY','CNC control systems: point-to-point vs continuous path','1.5 min'),p('PLFW6lRTa1g808_CfYhZKdv2eXplAQiAwS','NPTEL Computer Integrated Manufacturing (IIT Kanpur)','50 lectures'),v('Fp1J3AA36-0','GATE 2027 RA Part A.3 explained (robot maths, PLC, CNC)','LockedIn Labs')],
+  pdf:[D.cnc,D.vssut,D.iare],more:[w('Numerical_control','Numerical control')]},
+ {s:'Robotics and automation',id:'plc',t:'PLCs and ladder logic',wk:6,c:'PLC components, scan cycle, ladder diagrams, timers and counters, discrete control.',book:'Groover ch 9 · Bolton ch 14 (optional).',
+  yt:[v('PbAGl_mv5XI','PLC Basics','RealPars · 6 min'),v('qaI48NCUvkA','What is Ladder Logic?','RealPars · 8 min'),v('BHbOXDt5O3o','PLC timer programming for beginners','RealPars · 11 min'),v('MS3qJq2jvu0','Lecture 33: Programmable Logic Controllers','NPTEL Mechatronics, IIT Roorkee'),p('PLln3BHg93SQ85ymy4VvtmRGxo2Stps2Iv','RealPars: PLC Basics playlist','96 videos')],
+  pdf:[D.plcU,D.plcK,D.vssut],more:[w('Ladder_logic','Ladder logic')]},
+ {s:'Robotics and automation',id:'material-handling',t:'Material handling and AS/RS',wk:6,c:'Conveyors, AGVs, vehicle-based system analysis, AS/RS sizing and cycle time.',book:'Groover ch 10 and 11.',
+  yt:[v('p1yj_UTnM8g','Automated material handling systems','Piyush Wairale · GATE RA'),v('HkPisjhix7Q','Material transport: calculating the number of AGVs','54 min · numericals'),v('POpIAs9fKGw','Automated Guided Vehicle (AGV)','26 min'),v('YYdgLAlogpY','AS/RS automated storage and retrieval systems','8 min')],
+  pdf:[D.agv,D.mh,D.iare],more:[w('Automated_storage_and_retrieval_system','Automated storage and retrieval system')]},
+ {s:'Robotics and automation',id:'auto-id',t:'Identification and data capture',wk:6,c:'Bar codes (linear, 2D), RFID, other auto-ID methods.',book:'Groover ch 12.',
+  yt:[v('WvxI8USnLF4','Automatic data capture using RFID','31 min lecture'),v('xHUc2a00X7g','RFID vs barcode: which should you use?','8 min')],
+  pdf:[D.aid,D.vssut],more:[w('Radio-frequency_identification','Radio-frequency identification'),w('Barcode','Barcode')]},
+ {s:'Robotics and automation',id:'concurrent-eng',t:'Process planning and concurrent engineering',wk:6,c:'Process planning, CAPP, design for manufacturing, concurrent engineering.',book:'Groover: concurrent engineering section only (24.3 in 5th ed.).',
+  yt:[v('xufGyrAA2Nk','Concurrent engineering and its use in design','3 min'),v('DJ5NUON8NAw','CAPP: computer-aided process planning','24 min'),v('Rc8Q_sJWd0o','CAPP types (Hindi)','5 min')],
+  pdf:[D.cepp,D.iare],more:[w('Concurrent_engineering','Concurrent engineering')]},
+ {s:'Mechatronics basics',id:'sensors',t:'Sensors and transducers',wk:5,c:'Resistive, capacitive, inductive, piezoelectric, Hall effect; displacement, velocity, force, pressure sensors; encoders, LVDT.',book:'Bolton ch 2 (core) · NPTEL IIT Madras week 6 · Groover ch 6.',
+  yt:[p('PLc2FkmV7iJgE','Sensors for GATE Robotics & Automation','Piyush Wairale · 6 videos'),v('vYvz_nCAX2I','GATE 2027 RA Sensors: strain gauge, RTD and bridge','LockedIn Labs'),v('b_0EMwiAsGI','Capacitive, LVDT, piezo and Hall sensors','LockedIn Labs'),v('GkmDHNNrex8','Encoders, load cells, torque and pressure sensors','LockedIn Labs'),v('xHPZ0jK6-u8','Lecture 6: Sensors performance terminology','NPTEL Mechatronics, IIT Roorkee'),v('-vAQSyslC20','Lecture 7: Displacement, position and proximity sensors','NPTEL Mechatronics, IIT Roorkee'),v('sj4VU59lR64','#26 Encoders for speed and position','NPTEL IIT Madras')],
+  pdf:[D.mech],more:[w('Linear_variable_differential_transformer','LVDT'),w('Rotary_encoder','Rotary encoder')]},
+ {s:'Mechatronics basics',id:'signal-conditioning',t:'Signal conditioning',wk:5,c:'Amplification, Wheatstone bridge, filtering, ADC/DAC, protection.',book:'Bolton ch 3 · Groover ch 6 (A/D, D/A).',
+  yt:[v('sGo7cqgEBCg','Signal conditioning for GATE 2027 RA: op-amps, filters, ADC','LockedIn Labs'),v('hL2ofn12x_M','Lecture 16: Introduction to signal conditioning and op-amp','NPTEL Mechatronics, IIT Roorkee'),v('8ZBg8QWK0tA','Lecture 17: Op-amp as signal conditioner','NPTEL Mechatronics, IIT Roorkee'),v('6qeGq0jD7wA','Lecture 18: Analogue to digital converters','NPTEL Mechatronics, IIT Roorkee'),v('n7Fs7WZY0CA','Lecture 19: Digital to analogue converters','NPTEL Mechatronics, IIT Roorkee'),v('zDKzeTydXRY','Wheatstone bridge explained simply','8 min')],
+  pdf:[D.mech,D.opeve],more:[w('Wheatstone_bridge','Wheatstone bridge'),D.falstad]},
+ {s:'Mechatronics basics',id:'actuators',t:'Actuators: DC, stepper, servo, hydraulic, pneumatic',wk:5,c:'DC, BLDC, stepper and servo motors, torque–speed curves, PWM; hydraulic and pneumatic actuators and valves.',book:'Bolton ch 7 and 9 (core) · NPTEL IIT Madras week 5.',
+  yt:[v('PIZ__XFfr1Q','DC motor working principle: force, back EMF, torque','LockedIn Labs'),v('mEqUQ2Vhmro','DC motor types and torque–speed curves','LockedIn Labs'),v('sZiMqbBsJuw','Stepper motors: VR, PM, hybrid and step angle','LockedIn Labs'),v('CR1O8cRF5Bs','#17 Principles of DC motor operation','NPTEL IIT Madras'),v('O6XiVD_2AUg','#22 The brushless DC machine','NPTEL IIT Madras'),v('oZGLLDjwwrw','#27 Stepper motors','NPTEL IIT Madras'),v('akZjDHD6JC4','Lecture 12: Hydraulic and pneumatic actuators','NPTEL Mechatronics, IIT Roorkee'),v('Uj28SefmSFU','Pneumatic systems basics: compressors, FRL, cylinders','LockedIn Labs')],
+  pdf:[D.mech],more:[w('Stepper_motor','Stepper motor'),w('Servomotor','Servomotor')]},
+ {s:'Mechatronics basics',id:'networks',t:'Network elements and analysis',wk:4,c:'Sources, R/L/C, mutual inductance, KCL/KVL, node and mesh, Thevenin, Norton, superposition, max power, transients, resonance, two-port, three-phase.',book:'Made Easy or ACE EE notes (workbook).',
+  yt:[p('PLBlnK6fEyqRhjLNgCd1XIT9HWTyzmvJ59','Neso Academy: Network Theory for GATE & ESE','208 videos'),v('rOTEsvvjE0M','Network elements: sources, R, L, C and M','LockedIn Labs · RA-specific'),v('zL0RWE5Q45U',"Thevenin's theorem step by step",'LockedIn Labs'),v('hct4niAG11o','DC transients: RC, RL and RLC','LockedIn Labs'),v('tME0VpNTgKQ','Two-port networks: Z, Y, ABCD and h','LockedIn Labs'),v('aRmkc3_Gy6Q','Balanced three-phase circuits','LockedIn Labs'),v('4wjxzH119Hs','Complex power and power factor','LockedIn Labs')],
+  pdf:[D.mitc,D.pdx,D.metu,D.itu],more:[D.falstad]},
+ {s:'Mechatronics basics',id:'digital',t:'Digital circuits',wk:4,c:'Number systems, Boolean algebra, K-maps, multiplexers, encoders, decoders, flip-flops, counters.',book:'Morris Mano ch 1–6 · Bolton ch 5 (optional).',
+  yt:[v('BZ-lWmShQ8Q','Digital circuits for GATE RA: complete course','Piyush Wairale · GATE RA'),p('PLBlnK6fEyqRjMH3mWf6kwqiTbT798eAOm','Neso Academy: Digital Electronics','202 videos'),v('JJG3xqctAJY','Boolean algebra and logic gates: De Morgan, SOP, K-map','LockedIn Labs'),v('FPrcIhqNPVo',"Karnaugh map (K-map), part 1",'Neso Academy · 26 min'),v('Te4vUxQ-hO8','Multiplexers and demultiplexers','LockedIn Labs'),v('lLeX_ShNT84','Flip-flops and latches: SR, D, JK, T','LockedIn Labs'),v('9nKhxs3-pTA','Counters and registers','LockedIn Labs')],
+  pdf:[D.cam,D.kmap,D.dsd],more:[w('Karnaugh_map','Karnaugh map'),D.falstad]},
+ {s:'Mechatronics basics',id:'statics',t:'Statics, trusses and friction',wk:6,c:'Free-body diagrams, equilibrium, trusses and frames, friction, belt friction, rolling resistance.',book:'Hibbeler ch 2–6 and 8.',
+  yt:[p('PLjtQ3BMex7huPZ48zpcyxqvCjEqz6EKru','GATE Wallah: Engineering Mechanics (GATE 2025 series)','15 videos'),v('Hn_iozUo9m4','Understanding and analysing trusses','The Efficient Engineer · 18 min'),v('_rK02neOF18','Trusses: method of joints','11 min'),v('H0T7m537YT0','Belt friction: deriving the equation','11 min'),v('s0o5zVbAIrE','Belt friction for GATE','GATE Wallah · 1 h 19 min')],
+  pdf:[D.ajiet,D.utq,D.purS,D.em17],more:[o('https://mechanicsmap.psu.edu/','Mechanics Map (Penn State)','Open textbook with worked examples'),w('Belt_friction','Belt friction')]},
+ {s:'Mechatronics basics',id:'dynamics',t:'Rigid-body kinematics and dynamics',wk:6,c:'Planar rigid-body kinematics, instantaneous centre, force and acceleration, work–energy, impulse–momentum.',book:'Hibbeler ch 16–17 (core), 18–19 (optional).',
+  yt:[v('1aQ9EZGMdDk','Instantaneous centre of zero velocity, step by step','7 min'),v('GQKJ6ugELCs','Instantaneous centre of rotation: one shot','Pradeep Giri · 1 h'),v('YubMz3fJJo4','What is Coriolis acceleration?','Piyush Wairale · GATE RA')],
+  pdf:[D.dyn8,D.dyn22,D.iitg,D.pur10],more:[w('Instant_centre_of_rotation','Instant centre of rotation')]},
+ {s:'Mechatronics basics',id:'python',t:'Python programming',wk:5,c:'Data types, operators, conditionals, loops, functions, lists, dictionaries, strings, recursion, flowcharts and pseudocode.',book:'GATE CS notes, basics only.',
+  yt:[p('PLsyeobzWxl7poL9JTVyndKe62ieoN-MZ3','Telusko: Python for Beginners','124 videos · watch only the syllabus topics'),v('XkL3SUioNvo','Recursion in Python','Telusko · 6 min'),v('3HKdkws6YxQ','Operators in Python: precedence and associativity','Gate Smashers · 6 min')],
+  pdf:[D.tp],more:[D.pyt,o('https://docs.python.org/3/tutorial/datastructures.html','Python docs: data structures (lists, dicts)','Official reference page')]},
+ {s:'Mechatronics basics',id:'data-structures',t:'Data structures',wk:5,c:'Stack, queue, linked list, binary search tree, binary heap, graph.',book:'GATE CS notes, basics only.',
+  yt:[v('HRDHgKrYHgU','Introduction to stack: push and pop','Gate Smashers · 7 min'),v('YMzZTTO2MpE','Introduction to queue','Gate Smashers · 9 min'),v('uuot9ItgTEI','Introduction to heap tree: max and min heap','Gate Smashers · 8 min'),v('NEtwJASLU8Q','Max heap insertion and deletion','Jenny’s Lectures · 34 min'),v('4_xdaIsY2nk','Stack and queue: GATE crash course','GATE Wallah · 1 h 53 min')],
+  pdf:[D.ods],more:[o('https://visualgo.net/en/heap','VisuAlgo: binary heap','Animated heap operations'),o('https://visualgo.net/en/bst','VisuAlgo: binary search tree','Animated BST operations')]},
+ {s:'B1 Electrical',id:'signals',t:'Signals and systems',wk:7,c:'Continuous and discrete signals, shifting and scaling, LTI and causal systems, convolution, sampling theorem, RMS and average values.',book:'Made Easy or ACE EC notes.',
+  yt:[p('PLBlnK6fEyqRhG6s3jYIU48CqsT5cyiDTO','Neso Academy: Signals and Systems','313 videos'),p('PLBlnK6fEyqRhvmeus6pJgvls7odTDk6_K','Neso Academy: Basic signal properties (ch 4)','27 videos'),v('iQaFDpiNOlA','Sampling theorem','Neso Academy · 21 min'),p('PL41692B571DD0AF9B','MIT RES.6-007 Signals and Systems (Oppenheim)','26 lectures')],
+  pdf:[D.ssP,D.ssV,D.ssI],more:[w('Nyquist%E2%80%93Shannon_sampling_theorem','Nyquist–Shannon sampling theorem')]},
+ {s:'B1 Electrical',id:'transforms-fl',t:'Fourier, Laplace and Z transforms',wk:7,c:'Fourier series, Fourier transform, Laplace and Z transforms, ROC, properties.',book:'Made Easy or ACE EC notes.',
+  yt:[p('PLBlnK6fEyqRiikSSOMCdErAdxvmGpzFQq','Neso Academy: Fourier series (ch 6)','33 videos'),v('1wWiA0l2GQk','Introduction to Laplace transform','Neso Academy · 10 min'),v('mJgVOV9jRZU','Introduction to Z-transform','Neso Academy · 13 min'),v('RYXlHkqqdh8','Properties of Z-transform (part 1)','Neso Academy · 9 min'),v('j0wJBEZdwLs','But what is a Laplace Transform? (3Blue1Brown)','35 min')],
+  pdf:[D.ssV,D.ssP,D.lap],more:[w('Z-transform','Z-transform')]},
+ {s:'B1 Electrical',id:'control-basics',t:'Control: modelling, time response, stability',wk:7,c:'Transfer functions, block diagrams, signal flow graphs, feedback, transient and steady-state response, steady-state error, Routh–Hurwitz.',book:'Nagrath & Gopal: intro, models, feedback, time response, stability.',
+  yt:[p('PLBlnK6fEyqRhqzJT87LsdQKYZBC93ezDo','Neso Academy: Control Systems','87 videos'),p('PLUMWjy5jgHK1NC52DXXrriwihVrYZKqjk','Brian Douglas: Classical Control Theory','46 videos'),v('cyannwIgg1E','Routh–Hurwitz criteria','Neso Academy · 30 min'),v('pVks8mbE_5w','Steady-state error explained','Engineering Funda · 11 min')],
+  pdf:[D.ed3,D.ed5,D.ed7,D.ctV],more:[w('Routh%E2%80%93Hurwitz_stability_criterion','Routh–Hurwitz stability criterion')]},
+ {s:'B1 Electrical',id:'frequency',t:'Root locus, Bode and Nyquist',wk:7,c:'Root loci, Bode plots, gain and phase margin, Nyquist criterion.',book:'Nagrath & Gopal: root locus, frequency response, stability in frequency domain.',
+  yt:[v('CRvVDoQJjYI','The root locus method: introduction','Brian Douglas · 13 min'),v('eTVddYCeiKI','Sketching root locus, part 1','Brian Douglas · 13 min'),v('_eh1conN6YM','Bode plots: introduction','Brian Douglas · 13 min'),v('sof3meN96MA','Nyquist stability criterion, part 1','Brian Douglas · 17 min'),v('tsgOstfoNhk','Nyquist stability criterion, part 2','Brian Douglas · 19 min')],
+  pdf:[D.ed8,D.ed9,D.ed10,D.edAll],more:[w('Nyquist_stability_criterion','Nyquist stability criterion'),w('Bode_plot','Bode plot')]},
+ {s:'B1 Electrical',id:'compensators',t:'Compensators and PID',wk:7,c:'Lag, lead and lead–lag compensators; P, PI and PID control.',book:'Nagrath & Gopal: introduction to design.',
+  yt:[v('xLhvil5sDcU','What are lead–lag compensators?','Brian Douglas · 11 min'),p('PLn8PRpmsu08pQBgjxYFXSsODEF3Jqmm-y','Understanding PID Control (MATLAB, Brian Douglas)','7 videos'),v('mIVSqgUMaFU','Example: designing a lead–lag controller','29 min')],
+  pdf:[D.ed6,D.am],more:[w('PID_controller','PID controller'),w('Lead%E2%80%93lag_compensator','Lead–lag compensator')]},
+ {s:'B1 Electrical',id:'analog',t:'Analog circuits and filters',wk:8,c:'Amplifier biasing, small-signal models, frequency response, feedback, low/high/band-pass and band-reject filters.',book:'Made Easy or ACE EC notes.',
+  yt:[p('PLBlnK6fEyqRiw-GZRqfnlVIBz9dxrqHJS','Neso Academy: Analog Electronics','158 videos'),v('uqO6SNAa9ME','BJT biasing: Q-point, load line and stability','LockedIn Labs'),v('4vZONT-bjv8','Small-signal BJT amplifiers: hybrid-pi, gain','LockedIn Labs'),v('TRNX6LNI8JE','Frequency response of amplifiers: Miller effect','LockedIn Labs'),v('tB1IsNVzSyU','Feedback amplifiers: 4 topologies','LockedIn Labs'),v('K2btiV9s5HU','Analog filters: low-pass and high-pass','LockedIn Labs'),v('QBQ1WEJ7f0U','Band-pass and band-reject filters','LockedIn Labs')],
+  pdf:[D.anV,D.ku],more:[D.falstad]},
+ {s:'B1 Electrical',id:'opamps',t:'Op-amps, timers, ADC/DAC, SMPS',wk:8,c:'Op-amp circuits, oscillators, VCOs, 555 timers, Schmitt triggers, sample-and-hold, A/D and D/A converters, SMPS.',book:'Made Easy or ACE EC notes · Bolton ch 3.',
+  yt:[v('kiiA6WTCQn0','Introduction to the operational amplifier','ALL ABOUT ELECTRONICS · 13 min'),v('aIL5Fu5tqzI','Op-amp circuits: inverting, summing, integrator','LockedIn Labs'),v('JBFZh4TSXDU','Oscillators and VCOs','LockedIn Labs'),v('PNmMlDFtDig','555 timer and Schmitt trigger','LockedIn Labs'),v('_riKarfJAZU','Sample-and-hold, ADC and DAC: flash, SAR, R-2R','LockedIn Labs'),v('h0CGtr4SC9s','Successive approximation ADC explained','ALL ABOUT ELECTRONICS · 9 min'),v('DkK3vRd9lqg','SMPS: buck, boost and buck-boost','LockedIn Labs')],
+  pdf:[D.opeve,D.ica,D.adc],more:[D.falstad,w('Schmitt_trigger','Schmitt trigger')]},
+ {s:'B1 Electrical',id:'embedded',t:'Embedded systems',wk:8,c:'CPU, memory, I/O, timers, interrupts, memory and I/O interfacing, data acquisition basics.',book:'Bolton ch 10 and 13 · your Robocon notes.',
+  yt:[v('5Un_4dHT-EE','Microcontroller architecture: CPU, buses, Harvard','LockedIn Labs'),v('DYPuYRNsDEY','Timers, interrupts and PWM','LockedIn Labs'),v('D0ThDmvL3nc','Address decoding and ADC','LockedIn Labs'),v('aKV9EGrq8mE','Lecture 24: Microcontroller','NPTEL Mechatronics, IIT Roorkee'),v('sa8QCHIGZM8','Memory interfacing with 8085: solved problems','Engineering Funda · 17 min'),p('PLp6ek2hDcoNAxTQ7uyp68N_RpuULV-zrX','NPTEL Introduction to Embedded System Design (IIT Delhi)','41 videos')],
+  pdf:[D.lee,D.emI,D.emS],more:[w('Interrupt','Interrupt')]},
+ {s:'General Aptitude',id:'aptitude',t:'General Aptitude',wk:0,c:'Verbal, quantitative, analytical and spatial aptitude. 15 marks, every day for 20 minutes.',book:'GA sections from GATE papers 2015–2026, any branch.',
+  yt:[p('PLvTTv60o7qj_ZT2pXjgXxue0AlgkpH0ZO','GATE Wallah: General Aptitude (all branches)','15 videos'),p('PLC36xJgs4dxE43Au1FGRQvwHTr7NbgDCS','Amit Khurana: Aptitude for GATE, complete','84 videos'),v('E2-yAw9Wi94','GATE 2027 RA: starter book list and free resources','LockedIn Labs')],
+  pdf:[D.syl],more:[o('https://gate2027.iitm.ac.in/','GATE 2027 official site','Previous papers and answer keys'),o('https://www.indiabix.com/aptitude/questions-and-answers/','IndiaBix aptitude questions','Free practice by topic')]}
+];
+const ICO={yt:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg>',pdf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg>',more:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>'};
+const TABS=[['yt','YouTube'],['pdf','PDFs'],['more','More']];
+const CPI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
+// "Next topic" follows the 9-week plan: by week, then maths before core within a week; daily aptitude last.
+const ORDER=T.map((t,i)=>({t,i})).sort((a,b)=>((a.t.wk||99)-(b.t.wk||99))||(a.i-b.i)).map(x=>x.t.id);
+const S=(()=>{try{return JSON.parse(localStorage.getItem('raHub')||'{}')}catch(e){return {}}})();
+S.done=S.done||{};S.notes=S.notes||{};
+const save=()=>{try{localStorage.setItem('raHub',JSON.stringify(S))}catch(e){}};
+const esc=(x)=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const host=(u)=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}};
+let cur=T[0].id,tab='yt',filter='';
+const $=(i)=>document.getElementById(i);
+const wkLabel=(t)=>t.wk?'Week '+t.wk:'Daily';
+function renderStrip(){
+  const n=T.filter(t=>S.done[t.id]).length;
+  $('pct').innerHTML=Math.round(n/T.length*100)+'%<small>'+n+' of '+T.length+' topics done</small>';
+  $('cells').innerHTML=T.map(t=>'<button class="cell'+(S.done[t.id]?' done':'')+(t.id===cur?' on':'')+'" data-id="'+t.id+'" title="'+esc(t.t)+'" aria-label="'+esc(t.t)+(S.done[t.id]?', done':'')+'"></button>').join('');
+}
+function renderIdx(){
+  const q=filter.toLowerCase();
+  const vis=T.filter(t=>!q||(t.t+' '+t.c+' '+t.s).toLowerCase().includes(q));
+  const secs=[...new Set(T.map(t=>t.s))];
+  $('idx').innerHTML=secs.map(s=>{const ts=vis.filter(t=>t.s===s);if(!ts.length)return '';
+    return '<div class="sec"><h2>'+esc(s)+'</h2><ul>'+ts.map(t=>'<li><button class="ti'+(t.id===cur?' on':'')+(S.done[t.id]?' done':'')+'" data-id="'+t.id+'"><span class="dot"></span><span>'+esc(t.t)+'</span><span class="wk">'+wkLabel(t)+'</span></button></li>').join('')+'</ul></div>'}).join('')||'<p class="empty">No topic matches “'+esc(filter)+'”.</p>';
+  $('sel').innerHTML=secs.map(s=>'<optgroup label="'+esc(s)+'">'+vis.filter(t=>t.s===s).map(t=>'<option value="'+t.id+'"'+(t.id===cur?' selected':'')+'>'+(S.done[t.id]?'✓ ':'')+esc(t.t)+' · '+wkLabel(t)+'</option>').join('')+'</optgroup>').join('');
+}
+function renderPanel(){
+  const t=T.find(x=>x.id===cur);const list=t[tab]||[];const d=!!S.done[t.id];
+  $('panel').innerHTML='<h2>'+esc(t.t)+'</h2><div class="meta"><span class="chip">'+esc(t.s)+'</span><span class="chip">'+wkLabel(t)+'</span></div><p class="covers">'+esc(t.c)+'</p><div class="book"><b>From your chapter map:</b> '+esc(t.book)+'</div>'+
+  '<div class="acts"><button class="btn prim'+(d?' is':'')+'" id="done">'+(d?'Done ✓':'Mark as done')+'</button><button class="btn" id="next">Next topic →</button></div>'+
+  '<div class="tabs" role="tablist">'+TABS.map(([k,l])=>'<button class="tab" role="tab" aria-selected="'+(k===tab)+'" data-tab="'+k+'">'+ICO[k]+l+'<span class="n">'+(t[k]||[]).length+'</span></button>').join('')+'</div>'+
+  '<ul class="list" role="tabpanel">'+(list.length?list.map(r=>'<li class="row"><a class="res" href="'+esc(r[1])+'" target="_blank" rel="noopener"><span class="ic '+tab+'">'+ICO[tab]+'</span><span class="rt">'+esc(r[0])+'</span><span class="rn"><span class="kind">'+esc(r[3])+'</span>'+esc(r[2]||'')+'</span><span class="dom">'+esc(host(r[1]))+' ↗</span></a><button class="cp" data-cp="'+esc(r[1])+'" aria-label="Copy link: '+esc(r[0])+'">'+CPI+'<span class="cpt">Copy link</span></button></li>').join(''):'<li class="empty">Nothing here for this topic.</li>')+'</ul>'+
+  '<div class="notes"><label for="nt">My notes for this topic</label><textarea id="nt" placeholder="Formulas, doubts, mistakes from your error log">'+esc(S.notes[t.id]||'')+'</textarea></div>';
+}
+function all(){renderStrip();renderIdx();renderPanel()}
+function go(id){if(!T.some(t=>t.id===id))return;cur=id;all();history.replaceState(null,'','#t-'+id);if(innerWidth<=860)$('panel').scrollIntoView({block:'start'})}
+document.addEventListener('click',e=>{
+  const cp=e.target.closest('[data-cp]');if(cp){const u=cp.dataset.cp;const lbl=cp.querySelector('.cpt');const done=(m)=>{lbl.textContent=m;cp.classList.add('flash');cp.title=m;setTimeout(()=>{lbl.textContent='Copy link';cp.classList.remove('flash')},1600)};
+    try{navigator.clipboard.writeText(u).then(()=>done('Copied'),()=>done('Copy failed'))}catch(err){done('Copy failed')}return}
+  const b=e.target.closest('[data-id]');if(b){go(b.dataset.id);return}
+  const tb=e.target.closest('[data-tab]');if(tb){tab=tb.dataset.tab;renderPanel();return}
+  if(e.target.id==='done'){S.done[cur]=!S.done[cur];save();all();return}
+  if(e.target.id==='next'){const i=ORDER.indexOf(cur);go(ORDER[(i+1)%ORDER.length])}
+});
+document.addEventListener('input',e=>{if(e.target.id==='nt'){S.notes[cur]=e.target.value;save()}if(e.target.id==='q'){filter=e.target.value;renderIdx()}});
+$('sel').addEventListener('change',e=>go(e.target.value));
+const fromHash=()=>{const h=location.hash.replace(/^#t-/,'');if(T.some(t=>t.id===h)){cur=h;all()}};
+addEventListener('hashchange',fromHash);
+const first=T.find(t=>!S.done[t.id]&&t.wk>=1)||T[0];cur=first.id;
+all();fromHash();
+}
+</script>
+</body>
+</html>
